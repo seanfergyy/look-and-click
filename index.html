@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look and click</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="intro" class="screen">
+  <div class="setup">
+    <section>
+      <h1>Look and click</h1>
+      <p>Your eyes point. Your clicker selects.</p>
+      <ul>
+        <li>Sit about an arm's length away, with light on your face.</li>
+        <li>Keep your head fairly still, and move only your eyes.</li>
+        <li>Click with the spacebar, your mouse button or a Bluetooth clicker.</li>
+      </ul>
+      <button id="start" class="primary">Turn on camera</button>
+      <p id="status" role="status"></p>
+      <p class="fine">Video is processed on this computer. It is never recorded or uploaded.</p>
+    </section>
+    <figure>
+      <video id="video" autoplay playsinline muted></video>
+      <figcaption id="face">Camera is off</figcaption>
+    </figure>
+  </div>
+</main>
+
+<div id="calibration" class="screen" hidden>
+  <p id="calText"></p>
+  <div id="dot"></div>
+</div>
+
+<div id="play" class="screen" hidden>
+  <header data-ui>
+    <label>Buttons
+      <select id="grid">
+        <option value="2x2">4, largest</option>
+        <option value="3x2">6</option>
+        <option value="4x3">12</option>
+        <option value="6x4">24, smallest</option>
+      </select>
+    </label>
+    <button id="test">Start click test</button>
+    <button id="recenter">Recenter <kbd>R</kbd></button>
+    <button id="recal">Recalibrate <kbd>C</kbd></button>
+    <button id="raw" aria-pressed="false">Show gaze dot <kbd>D</kbd></button>
+    <button id="mouse" class="primary" disabled>Mouse helper not running</button>
+    <p id="info" role="status"></p>
+  </header>
+  <p id="help" data-ui hidden><b>Look</b> to jump the pointer. <b>Nudge</b> the trackpad to fine-tune. <b>Click</b> as usual, or tap right Option. <b>Hold</b> right Option for 1 second to pause or resume. Keep this tab open.</p>
+  <div id="tiles"></div>
+</div>
+
+<div id="gaze" hidden></div>
+<dialog id="result" data-ui>
+  <h2 id="resultTitle"></h2>
+  <p id="resultText"></p>
+  <button id="closeResult" class="primary">Done</button>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
